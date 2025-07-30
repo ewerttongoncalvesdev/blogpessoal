@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { PostagemModule } from './postagem/postagem.module';
 import { Postagem } from './postagem/entities/postagem.entity';
+import { Tema } from './tema/entities/tema.entity';
+import { TemaModule } from './tema/tema.module';
 
 @Module({
   /*Importando o banco de dados MySQL */
@@ -13,12 +15,13 @@ import { Postagem } from './postagem/entities/postagem.entity';
       username: 'root',
       password: '060412',
       database: 'db_blogpessoal',
-      entities: [Postagem],
+      entities: [Postagem, Tema],
       synchronize: true,
       logging: true
     }),
 
     PostagemModule,
+    TemaModule
   ],
   controllers: [],
   providers: [],

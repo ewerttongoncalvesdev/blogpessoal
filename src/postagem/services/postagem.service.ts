@@ -1,7 +1,9 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
-import { DeleteResult, ILike, Repository } from "typeorm";
-import { Postagem } from "../entities/postagem.entity";
 import { InjectRepository } from "@nestjs/typeorm";
+import { DeleteResult, ILike, Repository } from "typeorm";
+import { TemaService } from "../../tema/services/tema.service";
+import { Postagem } from "../entities/postagem.entity";
+
 
 /* Service: camada da área de negócio que se comunica com o banco de dados atraves da Repository */
 /* Criação da Classe Service + Decoreto com regras de acesso a tabela Postagem do Banco de Dados*/
@@ -10,7 +12,8 @@ export class PostagemService {
 
     constructor(
         @InjectRepository(Postagem)
-        private postagemRepository: Repository<Postagem>
+        private postagemRepository: Repository<Postagem>,
+        private temaService: TemaService
     ) { }
 
     /* Buscar todas as postagens (SELECT * FROM tb_postagem) */
@@ -45,6 +48,9 @@ export class PostagemService {
 
     /*Salvar no banco de dados, postagem*/
     async create (postagem: Postagem):Promise<Postagem> {
+
+        await this.temaService.findById(postagem.tema.id)
+
         return await this.postagemRepository.save(postagem);
     }
 
@@ -52,6 +58,8 @@ export class PostagemService {
     async update(postagem : Postagem) : Promise<Postagem>{
         
         await this.findById(postagem.id)
+
+        await this.temaService.findById(postagem.tema.id)
         
         return await this.postagemRepository.save(postagem);
     }

@@ -1,6 +1,7 @@
 /*Importação do TypeORM para criação do banco de dados */
 import { IsNotEmpty, isNotEmpty } from "class-validator";
-import { Column, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Tema } from "../../tema/entities/tema.entity";
 
 /* Criação da tabela postagem para o banco de dados */
 @Entity({ name: "tb_postagens" })
@@ -22,4 +23,13 @@ export class Postagem {
     /*Conf. data automatico de acordo com o sistema */
     @UpdateDateColumn()
     data: Date;
+
+    /*Cria a relação N:1 (Entre as tabelas postagem e tema) */
+    @ManyToOne(() => Tema, (tema) => tema.postagem, {
+        onDelete: "CASCADE"
+    })
+    
+    @JoinColumn({ name: 'tema_id' })
+    tema: Tema
+    
 }
