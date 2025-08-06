@@ -18,7 +18,12 @@ export class PostagemService {
 
     /* Buscar todas as postagens (SELECT * FROM tb_postagem) */
     async findAll(): Promise<Postagem[]> {
-        return await this.postagemRepository.find();
+        return await this.postagemRepository.find({
+            relations:{
+                tema: true,
+                usuario: true
+            }
+        });
     }
 
     /* Busca por ID */
@@ -27,6 +32,10 @@ export class PostagemService {
         const postagem = await this.postagemRepository.findOne({
             where: {
                 id
+            },
+            relations:{
+                tema: true,
+                usuario: true
             }
         });
 

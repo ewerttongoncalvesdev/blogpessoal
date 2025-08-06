@@ -2,6 +2,7 @@
 import { IsNotEmpty, isNotEmpty } from "class-validator";
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { Tema } from "../../tema/entities/tema.entity";
+import { Usuario } from "../../usuario/entities/usuario.entity";
 
 /* Criação da tabela postagem para o banco de dados */
 @Entity({ name: "tb_postagens" })
@@ -31,5 +32,12 @@ export class Postagem {
     
     @JoinColumn({ name: 'tema_id' })
     tema: Tema
+
+    @ManyToOne(() => Usuario, (usuario) => usuario.postagem, {
+        onDelete: "CASCADE"
+    })
+
+    @JoinColumn({ name: 'usuario_id' })
+    usuario: Usuario
     
 }
